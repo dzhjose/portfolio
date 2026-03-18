@@ -1,0 +1,501 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Sidebar from '../../components/Sidebar.astro';
+import Breadcroumb from '../../components/common/Breadcroumb.astro';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+
+  return projects.map((project: any) => ({
+    params: { slug: project?.data?.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const { title, description, technologies, github, url, date, projectPlace } = project.data;
+
+const breadcrumbItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/#projects' },
+];
+---
+
+<Layout title={`${title} // Projects`}>
+  <main class="project-container">
+    <!-- Breadcrumb -->
+    <Breadcroumb items={breadcrumbItems} />
+
+    <!-- Header -->
+    <header class="project-header">
+      <div class="status-line">
+        <span class="status-badge">● Active</span>
+        <span class="separator">|</span>
+        <span class="date">{date ? date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'In Progress'}</span>
+      </div>
+
+      <h1 class="project-title">
+        {title}
+        <span class="cursor">_</span>
+      </h1>
+
+      <p class="project-description">{description}</p>
+    </header>
+
+    <!-- Content Grid -->
+    <div class="content-grid">
+      <!-- Main Content -->
+      <article class="main-content">
+        <div class="content-card">
+          <div class="card-header">
+            <div class="header-tabs">
+              <span class="tab active">readme.md</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+
+            {project.data.image && (
+              <div class="project-image-wrapper">
+                <Image
+                  src={project.data.image}
+                  alt={`Screenshot del proyecto ${project.data.title}`}
+                  width={1000}
+                  format="webp"
+                  class="project-image"
+                />
+              </div>
+            )}
+
+            <div class="markdown-content">
+              <Content />
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar Component -->
+      <Sidebar
+        github={github}
+        url={url}
+        technologies={technologies}
+        projectPlace={projectPlace}
+      />
+    </div>
+
+    <!-- Footer -->
+    <div class="project-footer">
+      <a href="/#projects" class="back-link">
+        <span class="arrow">←</span>
+        <span>Back to all projects</span>
+      </a>
+
+      <div class="footer-nav">
+        <a href="/" class="nav-link">Home</a>
+        <span class="dot">•</span>
+        <a href="mailto:dzjose.root@gmail.com" class="nav-link">Contact</a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+
+  .project-image-wrapper {
+    margin: 3rem 0;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    overflow: hidden;
+  }
+
+  .project-image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  :root {
+    --primary: #a277ff;
+    --primary-glow: rgba(162, 119, 255, 0.3);
+    --bg-dark: #0a0a0f;
+    --bg-card: #15151a;
+    --bg-hover: #1c1c21;
+    --border: #27272a;
+    --text-primary: #e4e4e7;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+  }
+
+  .project-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .breadcrumb-link {
+    color: var(--primary);
+    text-decoration: none;
+    transition: all 0.2s;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .breadcrumb-link:hover {
+    background: rgba(162, 119, 255, 0.1);
+  }
+
+  .breadcrumb-separator {
+    color: var(--text-muted);
+    opacity: 0.5;
+  }
+
+  .breadcrumb-current {
+    color: var(--text-primary);
+    font-weight: 500;
+    padding: 0.25rem 0.5rem;
+    background: rgba(162, 119, 255, 0.1);
+    border-radius: 4px;
+    border: 1px solid rgba(162, 119, 255, 0.2);
+  }
+
+  /* Header */
+  .project-header {
+    margin-bottom: 4rem;
+    position: relative;
+  }
+
+  .status-line {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875rem;
+  }
+
+  .status-badge {
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .separator {
+    color: var(--border);
+  }
+
+  .date {
+    color: var(--text-muted);
+  }
+
+  .project-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0 0 1.5rem 0;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cursor {
+    color: var(--primary);
+    animation: blink 1s step-end infinite;
+    -webkit-text-fill-color: var(--primary);
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .project-description {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin: 0;
+    max-width: 600px;
+  }
+
+  /* Content Grid */
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 3rem;
+    margin-bottom: 6rem;
+  }
+
+  @media (max-width: 968px) {
+    .content-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Content Card */
+  .content-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .card-header {
+    background: var(--bg-hover);
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 2rem;
+  }
+
+  .header-tabs {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .tab {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    position: relative;
+    padding-bottom: 0.25rem;
+  }
+
+  .tab.active {
+    color: var(--primary);
+  }
+
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary);
+    box-shadow: 0 0 10px var(--primary-glow);
+  }
+
+  .card-body {
+    padding: 2.5rem;
+  }
+
+  /* Markdown Content */
+  .markdown-content {
+    color: var(--text-primary);
+    line-height: 1.8;
+    font-size: 1.0625rem;
+  }
+
+  .markdown-content :global(h2) {
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .markdown-content :global(h2::before) {
+    content: '#';
+    color: var(--primary);
+    opacity: 0.5;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .markdown-content :global(h3) {
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+
+  .markdown-content :global(p) {
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+  }
+
+  .markdown-content :global(ul) {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .markdown-content :global(li) {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .markdown-content :global(li::before) {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+
+  .markdown-content :global(strong) {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .markdown-content :global(a) {
+    color: var(--primary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .markdown-content :global(a:hover) {
+    border-bottom-color: var(--primary);
+    text-shadow: 0 0 20px var(--primary-glow);
+  }
+
+  .markdown-content :global(code) {
+    background: var(--bg-hover);
+    color: var(--primary);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9em;
+    border: 1px solid var(--border);
+  }
+
+  .markdown-content :global(pre) {
+    background: var(--bg-hover);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+  }
+
+  .markdown-content :global(pre code) {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text-secondary);
+  }
+
+  /* Footer */
+  .project-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .back-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.875rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9375rem;
+    transition: all 0.2s;
+    background: var(--bg-card);
+  }
+
+  .back-link:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(162, 119, 255, 0.05);
+    transform: translateX(-4px);
+  }
+
+  .arrow {
+    transition: transform 0.2s;
+  }
+
+  .back-link:hover .arrow {
+    transform: translateX(-4px);
+  }
+
+  .footer-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.2s;
+  }
+
+  .nav-link:hover {
+    color: var(--primary);
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .dot {
+    color: var(--border);
+  }
+
+  @media (max-width: 640px) {
+    .project-footer {
+      flex-direction: column;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .project-title {
+      font-size: 2rem;
+    }
+  }
+</style>

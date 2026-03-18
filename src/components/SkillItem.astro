@@ -1,0 +1,49 @@
+---
+interface Props {
+  name: string;
+  important?: boolean;
+}
+
+const { name, important = false } = Astro.props;
+---
+
+<div class={`skill-line ${important ? 'highlight' : ''}`}>
+  <span class="indicator">[*]</span>
+  <span class="skill-name">{name}</span>
+</div>
+
+<style>
+  .skill-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+    transition: transform 0.2s ease;
+  }
+
+  .skill-line:hover {
+    transform: translateX(10px);
+  }
+
+  .indicator {
+    color: var(--dim);
+    font-size: 0.8rem;
+  }
+
+  .skill-name {
+    color: var(--fg);
+    font-weight: bold;
+  }
+
+  /* Si marcamos el skill como 'important', usa el color púrpura */
+  .highlight .indicator {
+    color: var(--accent);
+  }
+
+  .highlight .skill-name {
+    color: var(--accent);
+    text-shadow: 0 0 8px rgba(162, 119, 255, 0.3);
+  }
+</style>

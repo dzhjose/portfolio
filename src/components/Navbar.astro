@@ -1,0 +1,81 @@
+---
+const navLinks = [
+  { href: "/#projects", label: "/proyectos" },
+  { href: "/#experience", label: "/experiencia" },
+  { href: "/#contact", label: "/contacto" },
+];
+---
+
+<nav class="fixed top-0 left-0 w-full z-50 bg-[#0a0a0c]/90 backdrop-blur-md border-b border-white/10">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex justify-between items-center h-16">
+      <a href="/" class="font-mono text-sm md:text-base text-white hover:text-[#a277ff] transition-colors">
+        root@portfolio:~# <span class="animate-pulse">_</span>
+      </a>
+
+      <div class="hidden md:flex gap-8">
+        {navLinks.map(link => (
+          <a href={link.href} class="text-sm font-mono text-gray-400 hover:text-white transition-colors">
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <button
+        id="menu-toggle"
+        aria-label="Menu"
+        class="md:hidden text-gray-400 hover:text-white focus:outline-none p-2"
+      >
+        <svg id="menu-icon" class="w-6 h-6 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path class="line-1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="grid transition-[grid-template-rows] duration-300 ease-out md:hidden"
+    style="grid-template-rows: 0fr;"
+  >
+    <div class="overflow-hidden bg-[#0a0a0c] border-t border-white/5">
+      <div class="flex flex-col gap-4 p-6 font-mono text-sm">
+        {navLinks.map(link => (
+          <a href={link.href} class="text-gray-400 hover:text-[#a277ff] transition-colors py-2 mobile-link">
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="h-16"></div>
+
+<script>
+  const button = document.querySelector('#menu-toggle');
+  const menu = document.querySelector('#mobile-menu');
+  const links = document.querySelectorAll('.mobile-link');
+  let isOpen = false;
+
+  function toggleMenu() {
+    isOpen = !isOpen;
+
+    if (menu instanceof HTMLElement) {
+      menu.style.gridTemplateRows = isOpen ? "1fr" : "0fr";
+    }
+
+    // Opcional: Rotar el icono si quieres un efecto extra
+    const icon: any = document.querySelector('#menu-icon');
+    if (icon) icon.style.transform = isOpen ? 'rotate(90deg)' : 'rotate(0deg)';
+  }
+
+  button?.addEventListener('click', toggleMenu);
+
+  // Cerrar menú al hacer click en un link (útil para Single Page Apps)
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      if (isOpen) toggleMenu();
+    });
+  });
+</script>

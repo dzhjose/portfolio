@@ -1,0 +1,108 @@
+
+* { box-sizing: border-box; }
+
+html {
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--bg);
+  color: var(--fg);
+  scroll-behavior: smooth;
+}
+
+  body {
+		margin: 0;
+		line-height: 1.6;
+	}
+
+	.scanline {
+		width: 100%;
+		height: 3px;
+		z-index: 100;
+		background: linear-gradient(to bottom, transparent, var(--accent-muted), transparent);
+		opacity: 0.3;
+		position: fixed;
+		pointer-events: none;
+		animation: scan 10s linear infinite;
+	}
+
+	@keyframes scan {
+		from { top: -10%; }
+		to { top: 110%; }
+	}
+
+ /* Background Effects */
+  .bg-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      linear-gradient(rgba(162, 119, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(162, 119, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .bg-glow {
+    position: fixed;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(162, 119, 255, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(60px);
+  }
+
+	nav {
+		border-bottom: 1px solid var(--border);
+		padding: 1.2rem 2rem;
+		position: sticky;
+		top: 0;
+		background: rgba(13, 13, 15, 0.85);
+		backdrop-filter: blur(12px);
+		z-index: 10;
+	}
+
+	.nav-content {
+		max-width: 1100px;
+		margin: 0 auto;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.logo {
+		color: var(--accent);
+		text-decoration: none;
+		font-weight: 700;
+		text-shadow: 0 0 10px var(--accent-muted);
+	}
+
+	.links a {
+		margin-left: 2rem;
+		text-decoration: none;
+		color: var(--fg);
+		font-size: 0.85rem;
+		text-transform: lowercase;
+		transition: color 0.2s;
+	}
+
+	.links a:hover {
+		color: var(--accent);
+	}
+
+	footer {
+		text-align: center;
+		padding: 4rem 2rem;
+		color: var(--dim);
+		font-size: 0.75rem;
+		border-top: 1px solid var(--border);
+	}
+
+	::-webkit-scrollbar { width: 4px; }
+	::-webkit-scrollbar-track { background: var(--bg); }
+	::-webkit-scrollbar-thumb { background: var(--border); }
+	::-webkit-scrollbar-thumb:hover { background: var(--accent); }

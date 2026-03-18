@@ -1,0 +1,144 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  technologies?: string[];
+  url?: string;
+  github?: string;
+  slug: string;
+}
+
+const { title, description, technologies, url, github, slug } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const projectUrl = `${base}/projects/${slug}`;
+
+const hasGithub = github && github.trim() !== "";
+const hasUrl = url && url.trim() !== "";
+---
+
+<div class="project-card">
+  <div class="card-inner">
+    <div class="card-header">
+      <div class="tags-wrapper">
+        {
+          technologies?.length && technologies.map(tech => (
+            <span class="tag-decorator">#{tech}</span>
+          ))
+        }
+      </div>
+
+      <a href={projectUrl} class="cursor-pointer file-status">
+        [DETAILS]
+      </a>
+    </div>
+
+    <h3>{title}</h3>
+    <p>{description}</p>
+
+    { (hasGithub || hasUrl) && (
+      <div class="card-footer">
+        {hasGithub && (
+          <a href={github} target="_blank" rel="noopener noreferrer">
+            [source_code]
+          </a>
+        )}
+
+        { hasUrl && (
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            [view_demo]
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  .project-card {
+    background: #15151a;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: all 0.3s ease;
+    height: 100%;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(162, 119, 255, 0.1);
+  }
+
+  .card-inner {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  /* Ajuste del Header para múltiples tags */
+  .card-header {
+    display: flex;
+    align-items: flex-start; /* Alinea al inicio por si hay wrap */
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .tags-wrapper {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los tags bajen de línea */
+    gap: 8px 12px; /* Espaciado horizontal y vertical entre tags */
+    flex: 1; /* Toma el espacio disponible */
+  }
+
+  .tag-decorator {
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: bold;
+    white-space: nowrap; /* Evita que un solo tag se rompa a la mitad */
+  }
+
+  .file-status {
+    font-size: 0.6rem;
+    color: var(--dim);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    margin-left: auto; /* Fuerza al estado a estar siempre a la derecha */
+    flex-shrink: 0; /* Evita que el badge se aplaste */
+  }
+
+  h3 {
+    margin: 0.5rem 0 1rem 0;
+    font-size: 1.5rem;
+    color: var(--fg);
+  }
+
+  p {
+    color: var(--dim);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    gap: 15px;
+    font-size: 0.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(45, 45, 51, 0.5);
+    justify-content: flex-end;
+  }
+
+  .card-footer a {
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .card-footer a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 8px rgba(162, 119, 255, 0.4);
+  }
+</style>

@@ -1,0 +1,64 @@
+---
+// Definimos la interfaz
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/" class="breadcrumb-link">~</a>
+
+  {items.map((item, index) => {
+    const isLast = index === items.length - 1;
+
+    return (
+      <>
+        <span class="breadcrumb-separator" aria-hidden="true">/</span>
+
+        {isLast || !item.href ? (
+          /* Si es el último, renderiza un span */
+          <span class="breadcrumb-current" aria-current="page">
+            {item.label}
+          </span>
+        ) : (
+          /* Si no es el último, renderiza el link */
+          <a href={item.href} class="breadcrumb-link">
+            {item.label}
+          </a>
+        )}
+      </>
+    );
+  })}
+</nav>
+
+<style>
+  /* Añadimos el toque responsive directo al componente.
+     Esto asegura que si el breadcrumb es muy largo, no rompa el diseño.
+  */
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los items bajen de línea en móviles */
+    align-items: center;
+    gap: 0.5rem; /* Espaciado uniforme */
+    word-break: break-word;
+  }
+
+  /* Opcional: Evitar que el separador se quede huérfano al final de una línea */
+  .breadcrumb-separator {
+    user-select: none;
+    padding: 0 0.2rem;
+  }
+
+  @media (max-width: 480px) {
+    .breadcrumb {
+      font-size: 0.9rem; /* Un poco más pequeño en móviles */
+    }
+  }
+</style>
