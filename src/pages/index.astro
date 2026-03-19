@@ -9,23 +9,45 @@ import Layout from '../layouts/Layout.astro';
 const projects = await getCollection('projects');
 
 // Datos de Experiencia
-const experience = [
-  { date: "2025-NOW", role: "Lead Dev", company: "CyberCore" },
-  { date: "2023-2025", role: "Backend Eng", company: "DataVoid" },
+// 1. Obtenemos la colección de experiencia
+const experienceEntries = await getCollection('experience');
+
+// 2. Ordenamos: La más reciente primero
+const sortedExperience = experienceEntries.sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+// Helper para formatear fecha (ej: MAY 2019)
+const formatDate = (date: Date) => {
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+  }).toUpperCase();
+};
+
+const coreSkills = [
+  { name: "PHP / Laravel", important: true },
+  { name: "JavaScript / TypeScript", important: true },
+  { name: "NestJS", important: true },
+  { name: "Vue / Nuxt", important: true },
+  { name: "React / Next", important: false },
+  { name: "Python / Django", important: false },
+  { name: "HTML5 / CSS3", important: false },
+  { name: "TailwindCSS", important: true },
+  { name: "Bootstrap", important: false },
 ];
 
-// Datos de Skills (en index.astro)
-const frontendSkills = [
-  { name: "Astro 6.0", important: true },
-  { name: "TypeScript", important: true },
-  { name: "React / Solid", important: false },
-  { name: "CSS / Tailwind", important: false },
+const databaseSkills = [
+  { name: "PostgreSQL", important: true },
+  { name: "MySQL", important: true },
+  { name: "SQLite", important: false },
 ];
 
-const backendSkills = [
-  { name: "Node.js", important: false },
-  { name: "Rust", important: true },
-  { name: "PostgreSQL", important: false },
+const devopsSkills = [
+  { name: "Docker", important: true },
+  { name: "Nginx", important: true },
+  { name: "Git", important: false },
+  { name: "CI/CD", important: false },
 ];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -35,41 +57,46 @@ const projectUrl = `${base}/projects`;
 
 <Layout title="Portafolio // @user">
   <main>
-    <section class="min-h-[90vh] flex items-center justify-start px-6 py-20 lg:px-20">
-  <div class="max-w-4xl w-full">
-    <p class="font-mono text-xs md:text-sm text-[#a277ff] mb-4 opacity-80 uppercase tracking-widest">
-      {/* status_indicator */}
-      <span class="inline-block w-2 h-2 rounded-full bg-[#a277ff] animate-pulse mr-2"></span>
-      system_status: online
-    </p>
+    <!-- Hero -->
+    <section class="min-h-[60vh] flex items-center justify-start px-6 py-20 lg:px-20">
+      <div class="max-w-4xl w-full">
+        <p class="font-mono text-xs md:text-sm text-[#a277ff] mb-4 opacity-80 uppercase tracking-widest">
+          {/* status_indicator */}
+          <span class="inline-block w-2 h-2 rounded-full bg-[#a277ff] animate-pulse mr-2"></span>
+          system_status: online
+        </p>
 
-    <h1 class="font-mono text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight mb-6 break-all">
-      BUILDING_THE_VOID<span class="text-[#a277ff] animate-caret">_</span>
-    </h1>
+        <h1 class="font-mono text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight mb-6 break-all">
+          BUILDING_THE_VOID<span class="text-[#a277ff] animate-caret">_</span>
+        </h1>
 
-    <p class="font-sans text-base md:text-xl text-gray-400 max-w-2xl leading-relaxed mb-10">
-      Desarrollador enfocado en sistemas de alto rendimiento y diseño minimalista.
-      Fusionando la robustez de <span class="text-white border-b border-[#a277ff]/50">Astro 6</span>
-      con estéticas <span class="italic font-mono text-gray-300">terminal-core</span>.
-    </p>
+        <p class="font-sans text-base md:text-xl text-gray-400 max-w-2xl leading-relaxed mb-10">
+          <span class="text-[#a277ff] font-mono">Seniority: 4+ years</span>. Experto en el ciclo de vida completo de APIs y Web Apps.
+          Dominando el stack <span class="text-white underline decoration-[#a277ff]">PHP/JS/SQL</span> para entregar software
+          que no solo funciona, sino que escala. Desde proyectos corporativos hasta soluciones freelance,
+          diseñando el futuro bit a bit con <span class="text-white">Astro 6</span>.
+        </p>
 
-    <div class="flex flex-col sm:flex-row gap-4 font-mono text-sm">
-      <a
-        href="#projects"
-        class="px-8 py-4 bg-[#a277ff] text-black font-bold hover:bg-[#b38fff] hover:-translate-y-1 transition-all text-center"
-      >
-        fetch_projects.sh
-      </a>
-      <a
-        href="mailto:[EMAIL_ADDRESS]"
-        class="px-8 py-4 border border-white/10 text-white hover:bg-white/5 hover:border-[#a277ff]/50 transition-all text-center"
-      >
-        contact.sh
-      </a>
-    </div>
-  </div>
-</section>
+        <div class="flex flex-col sm:flex-row gap-4 font-mono text-sm">
+          <a
+            href="#projects"
+            class="px-8 py-4 bg-[#a277ff] text-black font-bold hover:bg-[#b38fff] hover:-translate-y-1 transition-all text-center"
+          >
+            fetch_projects.sh
+          </a>
+          <a
+            href="mailto:dzjose.root@gmail.com"
+            class="px-8 py-4 border border-white/10 text-white hover:bg-white/5 hover:border-[#a277ff]/50 transition-all text-center"
+          >
+            contact.sh
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- /Hero -->
 
+
+    <!-- Projects -->
     <section id="projects" class="section">
       <div class="flex items-center justify-between flex-wrap gap-3 mb-14">
         <h2 class="section-heading">ls -la ./projects</h2>
@@ -88,52 +115,121 @@ const projectUrl = `${base}/projects`;
         ))}
       </div>
     </section>
+    <!-- /Projects -->
 
-    <section id="experience" class="section">
-      <h2 class="section-heading">tail -f /experience</h2>
-      <div class="timeline">
-        {experience.map(e => (
-          <div class="timeline-row">
-            <span class="time">{e.date}</span>
-            <div class="line"></div>
-            <div class="details">
-              <strong>{e.role}</strong>
-              <span>at {e.company}</span>
+
+    <!-- Experience -->
+    <section id="experience" class="section w-full">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-14">
+        <h2 class="section-heading">tail -f /experience</h2>
+        <a href="/CV.pdf" download="CV_Jose_Fullstack.pdf" class="view-all">
+          download_cv.pdf →
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-6 w-full">
+        {sortedExperience.map((entry) => {
+          const { position, company, date, description, technologies } = entry.data;
+          const isCurrent = company.includes("Instituto Pacífico");
+
+          return (
+            <div class="experience-card group">
+              <div class="exp-header">
+                <span class="exp-date text-[#a277ff] font-mono">
+                  {formatDate(date)} — {isCurrent ? "PRESENT" : "FINISHED"}
+                </span>
+                <span class="exp-status hidden sm:block opacity-50 font-mono text-[10px]">[STATUS_OK]</span>
+              </div>
+
+              <div class="exp-body flex flex-col md:flex-row justify-between gap-6">
+                <div class="exp-info flex-1">
+                  <h3 class="exp-role text-xl font-bold text-white group-hover:text-[#a277ff] transition-colors">
+                    {position}
+                  </h3>
+                  <p class="exp-company font-mono text-sm text-gray-400 mb-4">
+                    <span class="text-[#a277ff]">@</span> {company}
+                  </p>
+
+                  <p class="text-sm text-gray-500 leading-relaxed mb-6 max-w-3xl">
+                    {description}
+                  </p>
+
+                  <div class="flex flex-wrap gap-2">
+                    {technologies.map((tech) => (
+                      <span class="text-[10px] font-mono px-2 py-1 bg-[#a277ff]/5 border border-[#a277ff]/20 text-[#a277ff]/80 rounded italic">
+                        #{tech.toLowerCase()}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="exp-decoration hidden lg:flex items-center gap-2 self-end pb-2">
+                  <div class="w-1.5 h-1.5 rounded-full bg-[#a277ff] shadow-[0_0_8px_#a277ff]"></div>
+                  <div class="w-20 h-[1px] bg-gradient-to-r from-[#a277ff] to-transparent opacity-30"></div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+    <!-- /Experience -->
+
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="flex items-center gap-4 mb-14">
+        <h2 class="section-heading">cat ~/.config/skills.json</h2>
+        <div class="h-px flex-1 bg-white/5 hidden sm:block"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="skills-group">
+          <h3 class="group-title">/// CORE_DEVELOPMENT</h3>
+          <div class="terminal-box">
+            <div class="terminal-header">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="skills-list">
+              {coreSkills.map(skill => (
+                <SkillItem name={skill.name} important={skill.important} />
+              ))}
             </div>
           </div>
-        ))}
-      </div>
-    </section>
-
-    <section id="skills" class="section">
-      <h2 class="section-heading">cat ~/.config/skills.json</h2>
-
-      <div class="skills-container">
-        <div class="skills-group">
-          <h3 class="group-title">/// FRONTEND</h3>
-          <div class="terminal-box">
-            {frontendSkills.map(skill => (
-              <SkillItem
-                name={skill.name}
-                important={skill.important}
-              />
-            ))}
-          </div>
         </div>
 
         <div class="skills-group">
-          <h3 class="group-title">/// BACKEND & SYS</h3>
+          <h3 class="group-title">/// DATA_ARCH</h3>
           <div class="terminal-box">
-            {backendSkills.map(skill => (
-              <SkillItem
-                name={skill.name}
-                important={skill.important}
-              />
-            ))}
+            <div class="terminal-header">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="skills-list">
+              {databaseSkills.map(skill => (
+                <SkillItem name={skill.name} important={skill.important} />
+              ))}
+            </div>
           </div>
         </div>
+
+        <div class="skills-group md:col-span-2 lg:col-span-1">
+          <h3 class="group-title">/// DEPLOY_OPS</h3>
+          <div class="terminal-box">
+            <div class="terminal-header">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="skills-list">
+              {devopsSkills.map(skill => (
+                <SkillItem name={skill.name} important={skill.important} />
+              ))}
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
+    <!-- /Skills -->
   </main>
 </Layout>
 

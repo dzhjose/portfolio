@@ -106,3 +106,17 @@ html {
 	::-webkit-scrollbar-track { background: var(--bg); }
 	::-webkit-scrollbar-thumb { background: var(--border); }
 	::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  .experience-card {
+    @apply w-full bg-[#15151a] border border-white/10 p-6 md:p-8
+           relative overflow-hidden transition-all duration-300;
+  }
+
+  .experience-card:hover {
+    @apply border-[#a277ff]/50 translate-x-2;
+    box-shadow: -4px 0 0 0 #a277ff;
+  }
+
+  .section {
+    max-width: 100%;
+  }

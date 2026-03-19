@@ -18,4 +18,15 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const experience = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
+  schema: () => z.object({
+    position: z.string(),
+    company: z.string(),
+    date: z.date(),
+    description: z.string(),
+    technologies: z.array(z.string()),
+  }),
+});
+
+export const collections = { projects, experience };
