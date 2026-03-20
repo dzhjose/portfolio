@@ -1,7 +1,7 @@
 ---
 title: "Tienda Instituto Pacifico"
-description: "Es un portal web que permite a los usuarios iniciar sesión para acceder y gestionar sus contenidos digitales."
-technologies: ["Nuxt", "Vue3", "TypeScript", "Pinia", "TailwindCSS", "GraphQL", "Docker"]
+description: "Es un sitio web que permite a los usuarios comprar libros digitales y fisicos, seminarios, asesorias y otros productos."
+technologies: ["Nuxt 2", "Vue2", "JavaScript", "Vuex", "Boostrap", "Docker"]
 github: ""
 url: ""
 slug: "tienda-instituto"
@@ -11,7 +11,7 @@ projectPlace: "Work"
 ---
 
 # Sobre el proyecto
-La plataforma SITIA Pacífico es un portal web que permite a los usuarios iniciar sesión para acceder y gestionar sus contenidos digitales, como seminarios, libros electrónicos y materiales adquiridos en las tiendas del Instituto Pacífico y Escuela Pacífico.
+La plataforma tiedan Instituto Pacífico es un sitio web que permite a los usuarios comprar libros digitales y fisicos, seminarios, asesorias y otros productos, funciona como landing page y tienda online.
 
 
 
