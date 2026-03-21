@@ -5,6 +5,7 @@
   "engines": {
     "node": ">=22.12.0"
   },
+  "packageManager": "pnpm@9.15.4",
   "scripts": {
     "dev": "astro dev --port 3000",
     "build": "astro build",
