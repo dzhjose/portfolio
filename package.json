@@ -2,9 +2,6 @@
   "name": "portfolio",
   "type": "module",
   "version": "0.0.1",
-  "engines": {
-    "node": ">=22.12.0"
-  },
   "packageManager": "pnpm@9.15.4",
   "scripts": {
     "dev": "astro dev --port 3000",
