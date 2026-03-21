@@ -1,8 +1,9 @@
----
-// src/utils/paths.js (O directamente en tu componente)
+// src/utils/paths.ts
 
-
-// Función para limpiar y unir rutas sin duplicar slashes
+/**
+ * Función para limpiar y unir rutas sin duplicar slashes.
+ * Útil para manejar el BASE_URL de Astro en GitHub Pages.
+ */
 export const getPath = (path: string) => {
   const base = import.meta.env.BASE_URL;
 
@@ -11,4 +12,3 @@ export const getPath = (path: string) => {
 
   return `${cleanBase}${cleanPath}`;
 }
----
