@@ -6,16 +6,17 @@ Un portafolio minimalista y enfocado en el rendimiento, diseñado con una estét
 
 - **[Astro](https://astro.build/)** (v6.0) - Framework web hiper-rápido diseñado para sitios web centrados en contenido.
 - **[Tailwind CSS](https://tailwindcss.com/)** (v4.2) - Framework CSS de utilidad (integrado a través de Vite).
-- **Astro Content Collections** - Gestión de datos tipada con Zod para el contenido estático en Markdown (`src/content/projects` y `src/content/experience`).
-- **Página Transitions (`ClientRouter`)** - Animaciones fluidas de *fade-in/fade-out* al navegar entre páginas, sin recargas completas del navegador.
+- **Astro Content Collections** - Gestión de datos tipada con Zod para el contenido estático (`projects`, `experience` y `blog`).
+- **Página Transitions (`ClientRouter`)** - Animaciones fluidas de *fade-in/fade-out* al navegar entre páginas.
 
 ## ✨ Características del Proyecto
 
 - **Diseño _Terminal-Core_:** Estética inmersiva basada en consolas UNIX. Utiliza prompts personalizados, cursores parpadeantes (`animate-caret`), variables de entorno simuladas como "status", y títulos de sección como `ls -la ./projects`, `cat ~/.config/skills.json` y `tail -f /experience`.
 - **Totalmente Responsivo:** Implementación de CSS Grid robusto (`grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr))`) y Flexbox moderno para que la UI se adapte desde un monitor Ultrawide hasta dispositivos móviles muy pequeños (como iPhone SE).
 - **Historial Laboral Dinámico:** Sección de experiencia automatizada que lee archivos `.md`, los ordena cronológicamente de forma automática y renderiza _tags_ de tecnologías con estilo de terminal. Incluye botón integrado para descargar el `CV.pdf`.
-- **Micro-interacciones y UI Avanzada:** Filtros sutiles de fondo (scanline, bg-grid, bg-glow), y tarjetas (`ProjectCard`, `ExperienceCard`) con un efecto `hover` muy dinámico que elevan los elementos e iluminan los bordes.
-- **Flujo de Proyectos:** Los proyectos mostrados en pantalla cargan la data estructurada de `schema` definida en `src/content.config.ts`. Cada proyecto tiene _tags_ de tecnologías (como `[DETAILS]`, `[source_code]`), URLs descriptivas (`/projects/[slug]`) y enlaces al código en vivo o a GitHub.
+- **Micro-interacciones y UI Avanzada:** Filtros sutiles de fondo (scanline, bg-grid, bg-glow), y tarjetas (`ProjectCard`, `ExperienceCard`) con un efecto `hover` dinámico.
+- **Flujo de Proyectos:** Carga de data estructurada desde `src/content.config.ts`. Cada proyecto incluye tags, URLs descriptivas y enlaces de interés.
+- **The Void Gazette (Blog):** Una sección de blog con estética de periódico clásico ("Newspaper style") pero modernizada. Incluye categorías, tiempo estimado de lectura, etiquetas y navegación por migas de pan (`Breadcrumb`).
 
 ## 📂 Estructura Principal del Directorio
 
@@ -28,9 +29,10 @@ Un portafolio minimalista y enfocado en el rendimiento, diseñado con una estét
 │   ├── components/common/ # Subcomponentes reutilizables, como `Head.astro`
 │   ├── content/
 │   │   ├── projects/      # Colecciones Markdown para proyectos
-│   │   └── experience/    # Colecciones Markdown para el historial laboral
-│   ├── layouts/           # Boilerplate de la aplicación HTML (`Layout.astro`, `ViewTransitions`)
-│   ├── pages/             # Enrutamiento basado en archivos (index.astro, projects/index.astro)
+│   │   ├── experience/    # Colecciones Markdown para el historial laboral
+│   │   └── blog/          # Colecciones Markdown para el blog (Gazette)
+│   ├── layouts/           # Boilerplate de la aplicación HTML (`Layout.astro`)
+│   ├── pages/             # Enrutamiento basado en archivos (index.astro, blog/, projects/)
 │   └── styles/            # Hojas de estilo globales (global.css, main.css, root.css)
 ├── astro.config.mjs       # Configuración global del proyecto (Tailwind, ClientRouter base)
 ├── content.config.ts      # Verificación y esquemas lógicos para Markdown usando `Zod`.
@@ -69,6 +71,7 @@ pnpm run preview
    slug: "mi-nuevo-super-proyecto"
    projectPlace: "Personal"
    date: 2026-03-18
+   publishDate: 2026-03-18 # Opcional
    # image: "./screenshot.webp" # Opcional
    ---
 
@@ -90,6 +93,21 @@ pnpm run preview
    ---
    ```
    *Nota: Astro ordenará automáticamente las experiencias mostrando la más reciente primero.*
+
+### Añadir una nueva Entrada de Blog (The Void Gazette)
+
+1. Crea un directorio por categoría o directamente el archivo `.md` en `src/content/blog/` (ej. `python/mi-post.md`).
+2. Añade el _frontmatter_ requerido:
+   ```yaml
+   ---
+   title: "Título del Post"
+   description: "Un resumen atractivo para la gaceta."
+   pubDate: 2026-03-21 # Formato YYYY-MM-DD
+   category: "Tecnología"
+   tags: ["Astro", "WebDev"]
+   readingTime: "8 min" # Opcional
+   ---
+   ```
 
 ---
 
