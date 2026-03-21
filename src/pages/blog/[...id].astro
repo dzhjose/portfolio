@@ -25,9 +25,12 @@ const formatDate = (date: Date) => {
   }).toUpperCase();
 };
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const blogUrl = `${base}/blog`;
+
 const breadcrumbsItems = [
-  { href: "/blog", label: "blog" },
-  { href: `/blog/${post.id}`, label: post.id },
+  { href: blogUrl, label: "blog" },
+  { href: `${blogUrl}/${post.id}`, label: post.id },
 ];
 ---
 

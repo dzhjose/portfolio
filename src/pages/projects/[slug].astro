@@ -23,9 +23,12 @@ const { Content } = await render(project);
 
 const { title, description, technologies, github, url, date, projectPlace } = project.data;
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const baseUrl = `${base}`;
+
 const breadcrumbItems = [
-  { label: 'Home', href: '/' },
-  { label: 'Projects', href: '/#projects' },
+  { label: 'Home', href: baseUrl },
+  { label: 'Projects', href: `${baseUrl}/projects` },
 ];
 ---
 
