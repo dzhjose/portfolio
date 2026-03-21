@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Sidebar from '../../components/Sidebar.astro';
-import Breadcroumb from '../../components/common/Breadcroumb.astro';
+import Breadcrumb from '../../components/common/Breadcrumb.astro';
 import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
@@ -32,7 +32,7 @@ const breadcrumbItems = [
 <Layout title={`${title} // Projects`}>
   <main class="project-container">
     <!-- Breadcrumb -->
-    <Breadcroumb items={breadcrumbItems} />
+    <Breadcrumb items={breadcrumbItems} />
 
     <!-- Header -->
     <header class="project-header">

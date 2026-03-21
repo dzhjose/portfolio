@@ -29,4 +29,16 @@ const experience = defineCollection({
   }),
 });
 
-export const collections = { projects, experience };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: () => z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.date(),
+    category: z.string(),
+    tags: z.array(z.string()),
+    readingTime: z.string().optional(),
+  }),
+});
+
+export const collections = { projects, experience, blog };

@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const formatDate = (date: Date) => {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  }).toUpperCase();
+};
+---
+
+<Layout title="TERMINAL_GAZETTE // Blog">
+  <main class="max-w-7xl mx-auto px-6 py-20">
+
+    <header class="border-b-4 border-white mb-12 pb-6 text-center">
+      <h1 class="font-mono text-5xl md:text-8xl font-black tracking-tighter mb-4">
+        THE_VOID_GAZETTE
+      </h1>
+      <div class="flex justify-between items-center border-t border-b border-white/20 py-2 font-mono text-xs uppercase tracking-widest text-gray-500">
+        <span>Vol. 01 — No. {posts.length}</span>
+        <span>{new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase()}</span>
+        <span>Price: 0.00 BTC</span>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+
+      {posts.map((post, index) => (
+        <article class={`${index === 0 ? 'md:col-span-8 border-b md:border-b-0 md:border-r border-white/10 pr-0 md:pr-8' : 'md:col-span-4'} group`}>
+          <a href={`/blog/${post.id}`} class="block">
+            <div class="flex flex-col gap-4">
+              <span class="text-[#a277ff] font-mono text-xs font-bold">
+                [{post.data.category}] // {formatDate(post.data.pubDate)}
+              </span>
+
+              <h2 class={`${index === 0 ? 'text-3xl md:text-5xl' : 'text-xl'} font-bold text-white group-hover:text-[#a277ff] transition-colors leading-tight`}>
+                {post.data.title}
+              </h2>
+
+              <p class="text-gray-400 text-sm leading-relaxed line-clamp-3">
+                {post.data.description}
+              </p>
+
+              <div class="flex items-center justify-between mt-4">
+                <span class="text-[10px] font-mono text-gray-600 uppercase italic">
+                  Read_time: {post.data.readingTime || '5 min'}
+                </span>
+                <span class="text-white group-hover:translate-x-2 transition-transform">→</span>
+              </div>
+            </div>
+          </a>
+          {index !== 0 && <hr class="mt-8 border-white/5" />}
+        </article>
+      ))}
+
+    </div>
+  </main>
+</Layout>
+
+<style>
+  /* Tipografía estilo periódico pero moderna */
+  h1, h2 {
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  article {
+    position: relative;
+    padding-bottom: 2rem;
+  }
+</style>
