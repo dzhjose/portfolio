@@ -1,4 +1,6 @@
 ---
+import { getPath } from "../utils/paths";
+
 const navLinks = [
   { href: "/blog", label: "/blog" },
   { href: "/#projects", label: "/proyectos" },
@@ -6,8 +8,7 @@ const navLinks = [
   { href: "/#skills", label: "/habilidades" },
 ];
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const Url = `${base}`;
+const Url = getPath("/")
 ---
 
 <nav class="fixed top-0 left-0 w-full z-50 bg-[#0a0a0c]/90 backdrop-blur-md border-b border-white/10">
