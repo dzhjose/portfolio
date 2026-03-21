@@ -9,7 +9,7 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
   site: 'https://dzhjose.github.io',
-  base: '/portfolio',
+  base: '/',
   trailingSlash: "never",
   output: "static",
 });
