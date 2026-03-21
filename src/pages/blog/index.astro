@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import { getPath } from '../../utils/paths';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -14,8 +15,8 @@ const formatDate = (date: Date) => {
   }).toUpperCase();
 };
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const blogUrl = `${base}/blog`;
+
+const blogUrl = getPath('/blog');
 ---
 
 <Layout title="TERMINAL_GAZETTE // Blog">

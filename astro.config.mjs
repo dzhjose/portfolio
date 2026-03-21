@@ -10,6 +10,6 @@ export default defineConfig({
   },
   site: 'https://dzhjose.github.io',
   base: '/portfolio',
-  trailingSlash: "always",
+  trailingSlash: "never",
   output: "static",
 });
