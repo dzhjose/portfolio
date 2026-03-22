@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { getPath } from '../../utils/paths';
 import Breadcrumb from '../../components/common/Breadcrumb.astro';
 import Layout from '../../layouts/Layout.astro';
 
@@ -25,12 +26,11 @@ const formatDate = (date: Date) => {
   }).toUpperCase();
 };
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const blogUrl = `${base}/blog`;
+const blogUrl = getPath('/blog');
 
 const breadcrumbsItems = [
   { href: blogUrl, label: "blog" },
-  { href: `${blogUrl}/${post.id}`, label: post.id },
+  { href: getPath(`/blog/${post.id}`), label: post.id },
 ];
 ---
 
@@ -85,7 +85,7 @@ const breadcrumbsItems = [
           <h4 class="font-mono text-sm text-white mb-2 uppercase">¿Te gustó esta entrada?</h4>
           <p class="text-xs text-gray-500 font-serif">Compártela o hablemos por redes para profundizar en el tema.</p>
         </div>
-        <a href="/blog" class="view-all">← back_to_gazette</a>
+        <a href={blogUrl} class="view-all">← back_to_gazette</a>
       </div>
     </footer>
 

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { baseUrl, getPath } from '../../utils/paths';
 import Breadcrumb from '../../components/common/Breadcrumb.astro';
 import Layout from '../../layouts/Layout.astro';
 
@@ -29,7 +30,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
   <main class="projects-container">
 
     <!-- Breadcrumb -->
-    <Breadcrumb items={[{ label: 'Projects', href: '/projects' }]} />
+    <Breadcrumb items={[{ label: 'Projects', href: getPath('/projects') }]} />
 
     <!-- Header -->
     <header class="page-header">
@@ -59,7 +60,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
       <div class="projects-grid">
         {projects.map((project, index) => (
           <article class="project-card" style={`animation-delay: ${index * 0.1}s`}>
-            <a href={`/projects/${project.data.slug}`} class="card-link">
+            <a href={getPath(`/projects/${project.data.slug}`)} class="card-link">
               <div class="card-top">
                 <div class="file-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -113,7 +114,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
         <div class="empty-state">
           <div class="empty-icon">∅</div>
           <p class="empty-text">No projects found</p>
-          <a href="/projects" class="empty-link">cd ~</a>
+          <a href={getPath('/projects')} class="empty-link">cd ~</a>
         </div>
       )}
     </section>
@@ -129,7 +130,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
         <div class="pagination-controls">
           <a
-            href={currentPage > 1 ? `/projects?page=${currentPage - 1}` : '#'}
+            href={currentPage > 1 ? getPath(`/projects?page=${currentPage - 1}`) : '#'}
             class={`page-btn ${currentPage === 1 ? 'disabled' : ''}`}
             aria-label="Previous page"
           >
@@ -140,7 +141,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
           <div class="page-numbers">
             {pageNumbers.map(pageNum => (
               <a
-                href={`/projects?page=${pageNum}`}
+                href={getPath(`/projects?page=${pageNum}`)}
                 class={`page-num ${pageNum === currentPage ? 'active' : ''}`}
                 aria-label={`Page ${pageNum}`}
                 aria-current={pageNum === currentPage ? 'page' : undefined}
@@ -151,7 +152,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
           </div>
 
           <a
-            href={currentPage < totalPages ? `/projects?page=${currentPage + 1}` : '#'}
+            href={currentPage < totalPages ? getPath(`/projects?page=${currentPage + 1}`) : '#'}
             class={`page-btn ${currentPage === totalPages ? 'disabled' : ''}`}
             aria-label="Next page"
           >
@@ -164,7 +165,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
     <!-- Footer -->
     <footer class="page-footer">
-      <a href="/" class="back-link">
+      <a href={baseUrl} class="back-link">
         <span>←</span>
         <span>Back to home</span>
       </a>

@@ -4,6 +4,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Sidebar from '../../components/Sidebar.astro';
 import Breadcrumb from '../../components/common/Breadcrumb.astro';
 import Layout from '../../layouts/Layout.astro';
+import { baseUrl, getPath } from '../../utils/paths';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -23,12 +24,9 @@ const { Content } = await render(project);
 
 const { title, description, technologies, github, url, date, projectPlace } = project.data;
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const baseUrl = `${base}`;
-
 const breadcrumbItems = [
   { label: 'Home', href: baseUrl },
-  { label: 'Projects', href: `${baseUrl}/projects` },
+  { label: 'Projects', href: getPath('/projects') },
 ];
 ---
 
@@ -96,13 +94,13 @@ const breadcrumbItems = [
 
     <!-- Footer -->
     <div class="project-footer">
-      <a href="/#projects" class="back-link">
+      <a href={getPath('/projects')} class="back-link">
         <span class="arrow">←</span>
         <span>Back to all projects</span>
       </a>
 
       <div class="footer-nav">
-        <a href="/" class="nav-link">Home</a>
+        <a href={baseUrl} class="nav-link">Home</a>
         <span class="dot">•</span>
         <a href="mailto:dzjose.root@gmail.com" class="nav-link">Contact</a>
       </div>

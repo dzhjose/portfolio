@@ -1,14 +1,26 @@
 // src/utils/paths.ts
 
-/**
- * Función para limpiar y unir rutas sin duplicar slashes.
- * Útil para manejar el BASE_URL de Astro en GitHub Pages.
- */
-export const getPath = (path: string) => {
-  const base = import.meta.env.BASE_URL;
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase === '/' ? '' : rawBase.replace(/\/$/, '');
 
-  const cleanBase = base.endsWith('/') ? base : `${base}/`;
-  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+export const baseUrl = base || '/';
 
-  return `${cleanBase}${cleanPath}`;
+export function getPath(path: string): string {
+  if (!path || path === '/') {
+    return baseUrl;
+  }
+  
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  
+  if (baseUrl === '/') {
+    return cleanPath;
+  }
+  
+  return `${baseUrl}${cleanPath}`;
+}
+
+export function getUrl(path?: string): string {
+  const origin = typeof window !== 'undefined' ? window.location.origin : '';
+  const base = path ? getPath(path) : baseUrl;
+  return `${origin}${base}`;
 }
