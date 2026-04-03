@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { baseUrl, getPath } from '../utils/paths';
+import { getPath } from '../utils/paths';
 
 import ProjectCard from '../components/ProjectCard.astro';
 import SkillItem from '../components/SkillItem.astro';
@@ -128,7 +128,7 @@ const projectUrl = getPath('/projects');
       </div>
 
       <div class="flex flex-col gap-6 w-full">
-        {sortedExperience.map((entry) => {
+        {sortedExperience.map((entry: any) => {
           const { position, company, date, description, technologies } = entry.data;
           const isCurrent = company.includes("Instituto Pacífico");
 
@@ -155,7 +155,7 @@ const projectUrl = getPath('/projects');
                   </p>
 
                   <div class="flex flex-wrap gap-2">
-                    {technologies.map((tech) => (
+                    {technologies.map((tech: any) => (
                       <span class="text-[10px] font-mono px-2 py-1 bg-[#a277ff]/5 border border-[#a277ff]/20 text-[#a277ff]/80 rounded italic">
                         #{tech.toLowerCase()}
                       </span>
@@ -165,7 +165,7 @@ const projectUrl = getPath('/projects');
 
                 <div class="exp-decoration hidden lg:flex items-center gap-2 self-end pb-2">
                   <div class="w-1.5 h-1.5 rounded-full bg-[#a277ff] shadow-[0_0_8px_#a277ff]"></div>
-                  <div class="w-20 h-[1px] bg-gradient-to-r from-[#a277ff] to-transparent opacity-30"></div>
+                  <div class="w-20 h-px bg-linear-to-r from-[#a277ff] to-transparent opacity-30"></div>
                 </div>
               </div>
             </div>

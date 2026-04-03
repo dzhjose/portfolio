@@ -4,113 +4,251 @@ import { getPath } from '../../utils/paths';
 import Breadcrumb from '../../components/common/Breadcrumb.astro';
 import Layout from '../../layouts/Layout.astro';
 
-// 1. Generar las rutas estáticas para cada post
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
   return posts.map((post) => ({
-    // post.id ahora incluirá "python/nombre-del-post"
     params: { id: post.id },
     props: { post },
   }));
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+
+// Filtramos encabezados para el Sidebar (H2 y H3)
+const filteredHeadings = headings.filter((h) => h.depth <= 3);
 
 const formatDate = (date: Date) => {
   return date.toLocaleDateString('en-US', {
-    weekday: 'long',
     year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+    month: 'short',
+    day: '2-digit',
   }).toUpperCase();
 };
 
 const blogUrl = getPath('/blog');
-
 const breadcrumbsItems = [
-  { href: blogUrl, label: "blog" },
-  { href: getPath(`/blog/${post.id}`), label: post.id },
+  { href: blogUrl, label: "SYSTEM_LOGS" },
+  { href: getPath(`/blog/${post.id}`), label: post.data.title.toLowerCase() },
 ];
 ---
 
 <Layout title={`${post.data.title} // THE_VOID_GAZETTE`}>
-  <main class="max-w-4xl mx-auto px-6 py-12 md:py-20">
-    <Breadcrumb items={breadcrumbsItems} />
+  <main class="max-w-7xl mx-auto px-6 py-12 md:py-24 selection:bg-[#a277ff] selection:text-black">
 
-    <header class="mb-16 border-b border-white/10 pb-12">
-      <div class="flex items-center gap-3 mb-6">
-        <span class="px-3 py-1 bg-[#a277ff] text-black font-mono text-[10px] font-bold uppercase">
-          {post.data.category}
-        </span>
-        <span class="text-gray-600 font-mono text-[10px] italic">
-          EST_READ_TIME: {post.data.readingTime || '5 MIN'}
-        </span>
-      </div>
+    <div class="mb-12 opacity-60 hover:opacity-100 transition-opacity max-w-4xl">
+      <Breadcrumb items={breadcrumbsItems} />
+    </div>
 
-      <h1 class="text-4xl md:text-6xl font-black text-white leading-tight mb-8 tracking-tighter uppercase">
-        {post.data.title}
-      </h1>
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-16 items-start">
 
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 py-4 border-t border-white/5 font-mono text-[10px] text-gray-400">
-        <div>
-          BY <span class="text-white">JOSÉ DÍAZ</span> // LIMA, PE
+      <section>
+        <header class="relative mb-20">
+          <div class="absolute -left-4 top-0 h-full w-px bg-linear-to-b from-[#a277ff] via-white/10 to-transparent hidden md:block"></div>
+
+          <div class="flex flex-wrap items-center gap-4 mb-8 font-mono text-[10px] tracking-[0.2em]">
+            <span class="px-2 py-0.5 bg-[#a277ff] text-black font-bold uppercase">
+              {post.data.category}
+            </span>
+            <span class="text-gray-500 underline decoration-[#a277ff]/30 underline-offset-4">
+              REQ_ID: {post.id.slice(0, 8)}
+            </span>
+            <span class="text-gray-500 uppercase">
+              READ_TIME: {post.data.readingTime || '5_MIN'}
+            </span>
+          </div>
+
+          <h1 class="text-5xl md:text-7xl font-black text-white leading-[0.9] mb-10 tracking-tighter uppercase wrap-break-word">
+            {post.data.title}
+          </h1>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 py-6 border-y border-white/10 font-mono text-[10px] text-gray-400">
+            <div class="flex items-center gap-2">
+              <span class="text-[#a277ff]">●</span> AUTHOR: <span class="text-white">JOSÉ DÍAZ</span>
+              <span class="hidden md:inline text-gray-700">//</span>
+              <span class="text-gray-500 uppercase font-mono">LIMA_PE_PORT_443</span>
+            </div>
+            <div class="md:text-right flex items-center md:justify-end gap-2 uppercase">
+              TIMESTAMP: <span class="text-white">{formatDate(post.data.pubDate)}</span>
+            </div>
+          </div>
+        </header>
+
+        <article class="prose prose-invert prose-purple max-w-none
+          prose-headings:font-mono prose-headings:uppercase prose-headings:tracking-tighter
+          prose-h2:text-2xl prose-h2:mt-16 prose-h2:pb-4 prose-h2:border-b prose-h2:border-white/5
+          prose-p:font-serif prose-p:text-xl prose-p:leading-relaxed prose-p:text-gray-300
+          prose-strong:text-white prose-code:text-[#a277ff] prose-code:bg-[#a277ff]/5
+          prose-pre:border-l-2 prose-pre:border-[#a277ff] prose-pre:bg-[#080808] prose-pre:rounded-none">
+
+          <Content />
+
+        </article>
+      </section>
+
+      <aside class="hidden lg:flex sticky top-24 self-start border-l border-white/5 pl-6 flex-col justify-between h-[calc(100vh-160px)]">
+
+        <div class="overflow-y-auto scrollbar-hide">
+          <div class="font-mono text-[10px] tracking-widest text-[#a277ff] mb-6 uppercase flex items-center gap-2">
+            <span class="w-2 h-2 bg-[#a277ff] animate-pulse"></span>
+            Structure_Map
+          </div>
+
+          <nav id="toc-nav">
+            <ul class="space-y-4">
+              {filteredHeadings.map((heading) => (
+                <li class={`toc-item transition-all duration-300 border-l-2 border-transparent ${heading.depth === 3 ? 'ml-4' : ''}`}>
+                  <a
+                    href={`#${heading.slug}`}
+                    class="font-mono text-[10px] uppercase leading-tight text-gray-500 hover:text-white flex gap-2 group items-start"
+                  >
+                    <span class="text-[#a277ff] opacity-0 group-hover:opacity-100 transition-opacity">>></span>
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
-        <div>
-          {formatDate(post.data.pubDate)}
+
+        <div class="pt-8 border-t border-white/5 bg-[#050505]/50 backdrop-blur-sm">
+          <div class="font-mono text-[9px] text-gray-600 leading-relaxed uppercase">
+            <div class="flex justify-between mb-2">
+              <span>STATUS:</span>
+              <span class="text-[#a277ff] opacity-80 animate-pulse">MONITORING_READ</span>
+            </div>
+            <p>
+              Escaneando protocolos de lectura... <br/>
+              Sección actual: <span id="current-section" class="text-white block truncate hover:text-clip cursor-help">INIT_CORE</span>
+            </p>
+
+            <div class="mt-4 w-full h-px bg-white/5 overflow-hidden">
+              <div id="read-progress" class="h-full bg-[#a277ff] w-0 transition-all duration-300"></div>
+            </div>
+          </div>
         </div>
-      </div>
-    </header>
+      </aside>
+    </div>
 
-    <article class="prose prose-invert prose-purple max-w-none
-      prose-headings:font-mono prose-headings:uppercase prose-headings:tracking-tighter
-      prose-p:font-serif prose-p:text-lg prose-p:leading-relaxed prose-p:text-gray-300
-      prose-strong:text-white prose-code:text-[#a277ff] prose-img:rounded-sm">
-
-      <Content />
-
-    </article>
-
-    <footer class="mt-20 pt-12 border-t-4 border-white">
-      <div class="flex flex-wrap gap-4 mb-12">
-        {post.data.tags.map(tag => (
-          <span class="font-mono text-xs text-gray-500 hover:text-[#a277ff] cursor-pointer">
-            #{tag.toLowerCase()}
+    <footer class="mt-32 max-w-4xl border-t-4 border-white pt-12">
+      <div class="flex flex-wrap gap-3 mb-16">
+        {post.data.tags.map((tag: any) => (
+          <span class="font-mono text-[10px] text-gray-500 border border-white/10 px-2 py-1 hover:border-[#a277ff] hover:text-[#a277ff] transition-colors cursor-pointer uppercase">
+            #{tag}
           </span>
         ))}
       </div>
 
-      <div class="bg-[#0d0d0f] border border-white/10 p-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div>
-          <h4 class="font-mono text-sm text-white mb-2 uppercase">¿Te gustó esta entrada?</h4>
-          <p class="text-xs text-gray-500 font-serif">Compártela o hablemos por redes para profundizar en el tema.</p>
+      <div class="group relative bg-white/2 border border-white/10 p-1 md:p-2">
+        <div class="border border-white/5 p-8 flex flex-col md:flex-row items-center justify-between gap-8 group-hover:border-[#a277ff]/30 transition-colors">
+          <div>
+            <h4 class="font-mono text-sm text-[#a277ff] mb-2 uppercase tracking-widest flex items-center gap-2">
+              <span class="animate-pulse">_</span> End_of_transmission
+            </h4>
+            <p class="text-xs text-gray-500 font-serif max-w-sm italic">
+              Si el contenido resonó con tu terminal, hablemos para profundizar en la arquitectura del vacío.
+            </p>
+          </div>
+
+          <a href={blogUrl} class="px-8 py-3 bg-white text-black font-mono text-xs font-bold uppercase transition-transform active:scale-95 hover:bg-[#a277ff]">
+            [ back_to_logs ]
+          </a>
         </div>
-        <a href={blogUrl} class="view-all">← back_to_gazette</a>
       </div>
     </footer>
 
   </main>
 </Layout>
 
+<script>
+  // 1. Observer para resaltar secciones en el Sidebar
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px 0px -80% 0px',
+    threshold: 0
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        const tocLinks = document.querySelectorAll('.toc-item a');
+        const currentSectionDisplay = document.getElementById('current-section');
+
+        tocLinks.forEach(link => {
+          const li = link.parentElement;
+          if (link.getAttribute('href') === `#${id}`) {
+            li?.classList.add('text-white', 'border-[#a277ff]', 'pl-2');
+            link.classList.add('text-white');
+            link.classList.remove('text-gray-500');
+
+            // Corrección del error previo: Asignación segura
+            if (currentSectionDisplay && id) {
+              currentSectionDisplay.innerText = id.toUpperCase().replace(/-/g, '_');
+            }
+          } else {
+            li?.classList.remove('text-white', 'border-[#a277ff]', 'pl-2');
+            link.classList.remove('text-white');
+            link.classList.add('text-gray-500');
+          }
+        });
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('h2, h3').forEach((heading) => {
+    observer.observe(heading);
+  });
+
+  // 2. Lógica de la barra de progreso
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    const progressLine = document.getElementById("read-progress");
+    if (progressLine) {
+      progressLine.style.width = scrolled + "%";
+    }
+  });
+</script>
+
 <style is:global>
-  /* Personalización extra para el cuerpo del texto tipo periódico */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Evita que el título quede oculto por el sticky nav */
+  h2, h3 {
+    scroll-margin-top: 100px;
+  }
+
+  /* Ocultar scrollbar en el ToC pero permitir scroll si es muy largo */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Estética Newspaper/Terminal */
   .prose p {
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
     text-align: justify;
     hyphens: auto;
+    text-wrap: pretty;
   }
 
-  .prose h2 {
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    padding-bottom: 0.5rem;
-    margin-top: 3rem;
+  ::-webkit-scrollbar {
+    width: 4px;
   }
-
-  /* Estilo para bloques de código */
-  .prose pre {
-    background: #050505 !important;
-    border: 1px solid rgba(162, 119, 255, 0.2);
-    border-radius: 0;
-    padding: 1.5rem;
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #222;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a277ff;
   }
 </style>

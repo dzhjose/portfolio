@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
-import { baseUrl, getPath } from '../../utils/paths';
 import Breadcrumb from '../../components/common/Breadcrumb.astro';
 import Layout from '../../layouts/Layout.astro';
+import { baseUrl, getPath } from '../../utils/paths';
 
 // Obtener todos los proyectos
 const allProjects = await getCollection('projects');
@@ -89,7 +89,7 @@ const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
                 <p class="project-desc">{project.data.description}</p>
 
                 <div class="project-tech">
-                  {project.data.technologies.slice(0, 3).map(tech => (
+                  {project.data.technologies.slice(0, 3).map((tech: any) => (
                     <span class="tech-tag">{tech}</span>
                   ))}
                   {project.data.technologies.length > 3 && (
