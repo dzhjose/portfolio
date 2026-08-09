@@ -89,6 +89,7 @@ const breadcrumbItems = [
         url={url}
         technologies={technologies}
         projectPlace={projectPlace}
+        date={date}
       />
     </div>
 
@@ -312,7 +313,7 @@ const breadcrumbItems = [
     font-size: 1.0625rem;
   }
 
-  .markdown-content :global(h2) {
+  .markdown-content h2 {
     color: var(--primary);
     font-size: 1.5rem;
     margin-top: 2.5rem;
@@ -323,14 +324,14 @@ const breadcrumbItems = [
     gap: 0.75rem;
   }
 
-  .markdown-content :global(h2::before) {
+  .markdown-content h2::before {
     content: '#';
     color: var(--primary);
     opacity: 0.5;
     font-family: 'JetBrains Mono', monospace;
   }
 
-  .markdown-content :global(h3) {
+  .markdown-content h3 {
     color: var(--text-primary);
     font-size: 1.25rem;
     margin-top: 2rem;
@@ -338,25 +339,25 @@ const breadcrumbItems = [
     font-weight: 600;
   }
 
-  .markdown-content :global(p) {
+  .markdown-content p {
     margin-bottom: 1.5rem;
     color: var(--text-secondary);
   }
 
-  .markdown-content :global(ul) {
+  .markdown-content ul {
     list-style: none;
     padding: 0;
     margin-bottom: 1.5rem;
   }
 
-  .markdown-content :global(li) {
+  .markdown-content li {
     position: relative;
     padding-left: 1.75rem;
     margin-bottom: 0.875rem;
     color: var(--text-secondary);
   }
 
-  .markdown-content :global(li::before) {
+  .markdown-content li::before {
     content: '▸';
     position: absolute;
     left: 0;
@@ -365,24 +366,24 @@ const breadcrumbItems = [
     font-size: 1.2rem;
   }
 
-  .markdown-content :global(strong) {
+  .markdown-content strong {
     color: var(--text-primary);
     font-weight: 600;
   }
 
-  .markdown-content :global(a) {
+  .markdown-content a {
     color: var(--primary);
     text-decoration: none;
     border-bottom: 1px solid transparent;
     transition: all 0.2s;
   }
 
-  .markdown-content :global(a:hover) {
+  .markdown-content a:hover {
     border-bottom-color: var(--primary);
     text-shadow: 0 0 20px var(--primary-glow);
   }
 
-  .markdown-content :global(code) {
+  .markdown-content code {
     background: var(--bg-hover);
     color: var(--primary);
     padding: 0.25rem 0.5rem;
@@ -392,7 +393,7 @@ const breadcrumbItems = [
     border: 1px solid var(--border);
   }
 
-  .markdown-content :global(pre) {
+  .markdown-content pre {
     background: var(--bg-hover);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -401,7 +402,7 @@ const breadcrumbItems = [
     margin-bottom: 1.5rem;
   }
 
-  .markdown-content :global(pre code) {
+  .markdown-content pre code {
     background: none;
     border: none;
     padding: 0;
